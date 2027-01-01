@@ -10,7 +10,6 @@ GROUPS = {"CRC": "Colorectal cancer", "Other": "Anything else"}
 RECORD = {
     "pmid": "1", "doi": "", "pmcid": "", "title": "A title", "journal": "Gut", "year": "2025",
     "pubmed_created": "2025-11-03", "publication_types": ["Journal Article"], "abstract": "An abstract",
-    "mesh_terms": ["Feces*"], "keywords": ["microbiome"],
 }
 
 
@@ -30,17 +29,9 @@ class Request(unittest.TestCase):
         self.assertEqual(request["model"], "claude-haiku-5-5")
         self.assertEqual(request["thinking"], {"type": "disabled"})
         self.assertIn("- CRC: Colorectal cancer\n- Other: Anything else\n", prompt)
-        self.assertTrue(prompt.endswith("KEYWORDS:\nmicrobiome\n--- RECORD END ---\n"))
-
-    def test_without_mesh_only_the_record_changes(self):
-        with_mesh = screen.request_for(RECORD, GROUPS)["messages"][0]["content"]
-        with mock.patch.object(screen, "USE_MESH", False):
-            prompt = screen.request_for(RECORD, GROUPS)["messages"][0]["content"]
-        instructions, record = prompt.split("--- RECORD BEGIN ---\n")
-        self.assertTrue(with_mesh.startswith(instructions))
-        self.assertEqual(
-            record, "Title: A title\nJournal: Gut\nYear: 2025\n\nABSTRACT:\nAn abstract\n--- RECORD END ---\n"
-        )
+        self.assertTrue(prompt.endswith(
+            "--- RECORD BEGIN ---\nTitle: A title\nJournal: Gut\nYear: 2025\n\nABSTRACT:\nAn abstract\n--- RECORD END ---\n"
+        ))
 
     def test_prompt_version_follows_the_groups(self):
         self.assertRegex(screen.prompt_version(GROUPS), "^[0-9a-f]{8}$")

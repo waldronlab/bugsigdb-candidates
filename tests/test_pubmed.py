@@ -9,10 +9,7 @@ XML = """<PubmedArticleSet><PubmedArticle><MedlineCitation><PMID>1</PMID><Articl
 <ArticleTitle>Low <i>Blautia</i>-rich CO<sub>2</sub> in CRC</ArticleTitle>
 <Abstract><AbstractText Label="METHODS">We compared groups.</AbstractText>
 <AbstractText>It  differed.</AbstractText></Abstract>
-<PublicationTypeList><PublicationType>Journal Article</PublicationType></PublicationTypeList></Article>
-<MeshHeadingList><MeshHeading><DescriptorName MajorTopicYN="N">Feces</DescriptorName>
-<QualifierName MajorTopicYN="Y">microbiology</QualifierName></MeshHeading></MeshHeadingList>
-<KeywordList><Keyword>microbiome</Keyword></KeywordList></MedlineCitation>
+<PublicationTypeList><PublicationType>Journal Article</PublicationType></PublicationTypeList></Article></MedlineCitation>
 <PubmedData><History><PubMedPubDate PubStatus="received"><Year>2025</Year><Month>1</Month><Day>1</Day></PubMedPubDate>
 <PubMedPubDate PubStatus="entrez"><Year>2025</Year><Month>11</Month><Day>3</Day></PubMedPubDate></History>
 <ReferenceList><Reference><ArticleIdList><ArticleId IdType="doi">10.1/cited</ArticleId>
@@ -33,8 +30,6 @@ class ParseRecords(unittest.TestCase):
             "pubmed_created": "2025-11-03",
             "publication_types": ["Journal Article"],
             "abstract": "METHODS: We compared groups.\nIt differed.",
-            "mesh_terms": ["Feces*"],
-            "keywords": ["microbiome"],
         }])
 
 
