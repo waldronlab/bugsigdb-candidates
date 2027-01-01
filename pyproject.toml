@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bsdb-candidates"
+version = "0.1.0"
+description = "Screens PubMed abstracts into one table of papers likely to report microbial signatures"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+dependencies = ["anthropic>=2", "defusedxml", "pyyaml", "requests"]
+
+[project.scripts]
+bsdb-candidates = "bsdb_candidates.cli:main"
+
+[tool.setuptools]
+packages = ["bsdb_candidates"]
+package-data = { bsdb_candidates = ["body_region_map.json"] }
