@@ -5,7 +5,7 @@
 Screens PubMed abstracts and writes one table of papers likely to report microbial signatures, for
 [BugSigDB](https://bugsigdb.org) curators. To find candidates, keep the rows where `likely_signature` is `yes`, then
 filter by body region, host or disease group. The pool is `(microbiome OR microbiota) AND hasabstract`. Each paper
-gets one call to `claude-haiku-5-5`, which reads its PubMed record and never its full text, and one row in the table.
+gets one call to `claude-haiku-5-5`, which reads its title, journal, year and abstract, and one row in the table.
 
 ## Commands
 
@@ -47,5 +47,6 @@ Lists are joined with `; `.
 `python -m unittest` runs the tests, offline. `tests/check_candidates.py` checks a finished table: its column list,
 pool query and thresholds are the contract, so it is not edited to make a run pass.
 
-Latest report, 2027-01-01: the 557 labelled papers passed every check, both with and without MeSH terms and keywords
-in the record ([full reports](https://github.com/waldronlab/bioanalyzer-backend/issues/171#issuecomment-8283201188)).
+Latest report, 2027-01-01: every check passed on the 557 labelled papers, both with and without MeSH terms and
+keywords in the record. The version without them was kept
+([full reports](https://github.com/waldronlab/bioanalyzer-backend/issues/171#issuecomment-8283201188)).

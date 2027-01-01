@@ -113,10 +113,6 @@ SOURCES (key: what it covers):
 --- RECORD END ---
 """
 
-# Step 1 screens the labelled papers with and without MeSH terms and keywords in the record.
-# This switch goes once one version is chosen.
-USE_MESH = True
-
 
 def load_groups(source=None):
     """{name: description} of the disease groups, from a path or URL. A dict is returned as it is."""
@@ -207,19 +203,14 @@ def _lines(vocabulary):
 
 
 def _record_text(record):
-    lines = [
+    return "\n".join([
         f"Title: {record['title']}",
         f"Journal: {record['journal']}",
         f"Year: {record['year']}",
         "",
         "ABSTRACT:",
         record["abstract"] or "(no abstract in PubMed)",
-    ]
-    if USE_MESH and record["mesh_terms"]:
-        lines += ["", "MESH TERMS:", "; ".join(record["mesh_terms"])]
-    if USE_MESH and record["keywords"]:
-        lines += ["", "KEYWORDS:", "; ".join(record["keywords"])]
-    return "\n".join(lines)
+    ])
 
 
 def _schema(groups):

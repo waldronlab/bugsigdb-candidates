@@ -72,8 +72,6 @@ def _record(node):
         "pubmed_created": datetime.date(*(int(created.findtext(p)) for p in ("Year", "Month", "Day"))).isoformat(),
         "publication_types": _texts(article, "PublicationTypeList/PublicationType"),
         "abstract": _abstract(article),
-        "mesh_terms": _mesh_terms(node),
-        "keywords": _texts(node, "MedlineCitation/KeywordList/Keyword"),
     }
 
 
@@ -92,12 +90,3 @@ def _abstract(article):
         if text := _text(node):
             parts.append(f"{label}: {text}" if label not in ("", "UNLABELLED") else text)
     return "\n".join(parts)
-
-
-def _mesh_terms(node):
-    """MeSH headings, with a * on the major topics."""
-    terms = []
-    for heading in node.findall("MedlineCitation/MeshHeadingList/MeshHeading"):
-        major = any(part.get("MajorTopicYN") == "Y" for part in heading)
-        terms.append(_text(heading.find("DescriptorName")) + "*" * major)
-    return terms
